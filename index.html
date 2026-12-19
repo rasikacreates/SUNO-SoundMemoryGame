@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SUNO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- Opening screen -->
+  <section id="screen-start" class="screen active" aria-labelledby="title">
+    <div class="start-inner">
+      <h1 id="title">SUNO</h1>
+      <p class="lead">Flip two cards, listen to the sounds and find their matching pair.</p>
+      <div class="fields">
+        <label class="field"><span>Player 1</span><input id="name1" type="text" maxlength="16" placeholder="Player 1" autocomplete="off"></label>
+        <label class="field"><span>Player 2</span><input id="name2" type="text" maxlength="16" placeholder="Player 2" autocomplete="off"></label>
+      </div>
+      <button id="btn-start" class="btn" disabled>Start Game</button>
+      <p id="load-status" class="muted" role="status">Loading sounds…</p>
+    </div>
+  </section>
+
+  <!-- Game screen -->
+  <section id="screen-game" class="screen" aria-label="Game">
+    <div class="game-left">
+      <header class="scoreboard">
+        <div class="player" id="pl-0"><span class="pname"></span><span class="dash">—</span><span class="pscore">00</span></div>
+        <div class="player" id="pl-1"><span class="pname"></span><span class="dash">—</span><span class="pscore">00</span></div>
+      </header>
+      <p id="message" class="message" role="status" aria-live="polite">&nbsp;</p>
+      <div id="board" class="board" aria-label="Cards"></div>
+    </div>
+
+    <aside class="game-right" aria-label="Instrument information">
+      <p class="placeholder muted">Matched instruments appear here.</p>
+      <section id="info" class="info" hidden aria-live="polite"></section>
+
+      <section id="collection-wrap" class="collection-wrap" hidden>
+        <h2>Sound collection <span id="collection-count" class="muted"></span></h2>
+        <div id="collection" class="collection compact"></div>
+      </section>
+    </aside>
+  </section>
+
+  <!-- Completion screen -->
+  <section id="screen-end" class="screen" aria-labelledby="end-title">
+    <div class="end-inner">
+      <h2 id="end-title" class="end-title">Game Completed</h2>
+      <div class="final-scores">
+        <div><span id="fn0"></span><span class="dash">—</span><span id="fs0"></span></div>
+        <div><span id="fn1"></span><span class="dash">—</span><span id="fs1"></span></div>
+      </div>
+      <p id="winner" class="winner"></p>
+      <button id="btn-again" class="btn">Play Again</button>
+      <div class="collection-wrap">
+        <h2>Sound collection</h2>
+        <div id="collection-end" class="collection full"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
